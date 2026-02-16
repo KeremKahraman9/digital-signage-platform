@@ -1,0 +1,11 @@
+{
+    "id": "com.antigravity.signage.player",
+    "version": "1.0.0",
+    "vendor": "Antigravity",
+    "type": "web",
+    "main": "index.html",
+    "title": "Digital Signage Player",
+    "icon": "icon.png",
+    "uiRotation": "landscape",
+    "resolution": "1920x1080"
+}

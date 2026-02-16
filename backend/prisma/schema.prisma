@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Device {
+  id                 String    @id @default(uuid())
+  deviceId           String    @unique // The unique identifier from the device/hardware
+  name               String?
+  lastSeen           DateTime  @default(now())
+  isOnline           Boolean   @default(false)
+  version            String?
+  lastScreenshot     String?
+  lastScreenshotTime DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  currentBroadcastFlowId String?
+  currentBroadcastFlow   BroadcastFlow? @relation(fields: [currentBroadcastFlowId], references: [id])
+
+  @@map("devices")
+}
+
+model BroadcastFlow {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  medias  Media[]
+  devices Device[]
+
+  @@map("broadcast_flows")
+}
+
+model Media {
+  id        String   @id @default(uuid())
+  filename  String
+  type      String   // IMAGE or VIDEO
+  url       String
+  duration  Int      @default(5000)
+  hash      String?
+  createdAt DateTime @default(now())
+
+  broadcastFlows BroadcastFlow[]
+
+  @@map("media")
+}
+
+
