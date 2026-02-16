@@ -80,4 +80,4 @@ npm run dev
 
 ## 📝 License
 
-Proprietary/Private
+MIT
